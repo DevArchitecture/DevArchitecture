@@ -222,6 +222,9 @@ paths / import.meta.env.BASE_URL instead.
 - **Expose postgres and redis on loopback for SSH tunnels** *(deploy)*
 
 
+- **Ping the public deployment health endpoint every 15 minutes**
+
+
 
 
 ### Testing
