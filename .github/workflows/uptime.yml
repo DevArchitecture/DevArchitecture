@@ -1,0 +1,27 @@
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  healthz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping public deployment
+        run: |
+          url="https://51.170.232.14.sslip.io/healthz"
+          for attempt in 1 2 3; do
+            echo "Attempt ${attempt}: ${url}"
+            if body=$(curl -fsS --max-time 20 "$url") && echo "$body" | grep -q '"status":"Healthy"'; then
+              echo "$body"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Health check failed" >&2
+          exit 1
